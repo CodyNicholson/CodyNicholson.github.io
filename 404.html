@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>404 · Cody Nicholson</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#111316;--bg2:#171a1e;--line:#2a2f36;--text:#eef2f5;--muted:#8b96a1;--teal:#14b8a6;--teal-l:#5eead4;--blue-l:#93c5fd;--mono:"JetBrains Mono",ui-monospace,monospace}
+    *{box-sizing:border-box;margin:0;padding:0}
+    body{min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,sans-serif;padding:24px}
+    body::before{content:"";position:fixed;inset:0;z-index:-1;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.25;-webkit-mask:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 70%);mask:radial-gradient(ellipse at 50% 40%,#000 20%,transparent 70%)}
+    .box{width:min(620px,100%);background:var(--bg2);border:1px solid var(--line);border-radius:14px;overflow:hidden;font-family:var(--mono);font-size:14px;box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+    .tb{display:flex;gap:8px;padding:12px 14px;border-bottom:1px solid var(--line)}
+    .tb i{width:12px;height:12px;border-radius:50%;background:#ef4444aa}.tb i+i{background:#eab308aa}.tb i+i+i{background:#22c55eaa}
+    .out{padding:26px 22px;line-height:1.8}
+    h1{font:800 64px/1 Inter,sans-serif;letter-spacing:-.04em;margin:10px 0 16px}
+    h1 span{color:var(--teal)}
+    .m{color:var(--muted)}.c{color:var(--teal-l)}.k{color:var(--blue-l)}
+    a{display:inline-block;margin-top:22px;padding:12px 18px;border-radius:10px;background:var(--teal);color:#032a25;font-weight:700;text-decoration:none}
+    a:hover{background:var(--teal-l)}
+    a:focus-visible{outline:2px solid var(--teal-l);outline-offset:3px}
+  </style>
+</head>
+<body>
+  <main class="box">
+    <div class="tb" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="out">
+      <div><span class="c">❯</span> cd <span class="k" id="path">/this-page</span></div>
+      <h1>404<span>.</span></h1>
+      <div class="m">cd: no such file or directory</div>
+      <div class="m">This route doesn't exist (or it moved in the redesign).</div>
+      <a href="/">cd ~ &nbsp;→ back home</a>
+    </div>
+  </main>
+  <script>document.getElementById('path').textContent = location.pathname</script>
+</body>
+</html>

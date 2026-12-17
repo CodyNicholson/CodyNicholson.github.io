@@ -1,60 +1,166 @@
 <!DOCTYPE html>
-<html>
+<html lang="en" class="no-js">
 <head>
   <meta charset="utf-8">
-  <title>CLN Portfolio</title>
-  <link rel='shortcut icon' href='favicon.ico' type='image/x-icon'>
-  <link rel="image_src" href="images/topBanner.jpg">
-  <link rel="image_src" href="images/chicagoSkyline.jpg">
-  <meta name="description" content="My name is Cody Nicholson and this is my résumé webpage where you can find all the details about my skills, experience, and background">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <script src="js/jquery-2.1.1.min.js"></script>
-  <!-- Load the page styles -->
-  <link href="css/resumeImagePopUp.css" rel="stylesheet">
-  <link href="css/resumeStyle.css" rel="stylesheet">
-  <!-- Load google map api -->
-  <script type="text/javascript" src="https://maps.googleapis.com/maps/api/js?key=AIzaSyBw_4glCNdRzSburBMULd57Mo2l7_C7RuE&libraries=places"></script>
+  <title>Cody Nicholson · Senior Software Engineer</title>
+  <meta name="description" content="Cody Nicholson is a Chicago-based Senior Software Engineer with 10+ years building event-driven systems, streaming data pipelines and enterprise software, and an instructor and published technical writer.">
+  <meta name="author" content="Cody Nicholson">
+  <meta name="theme-color" content="#111316">
+  <link rel="canonical" href="https://codynicholson.github.io/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="alternate icon" href="favicon.ico">
+
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Cody Nicholson · Senior Software Engineer">
+  <meta property="og:description" content="Event-driven systems, streaming data and enterprise software. 10+ years building, leading and teaching.">
+  <meta property="og:url" content="https://codynicholson.github.io/">
+  <meta property="og:image" content="https://codynicholson.github.io/images/codyHead.jpg">
+  <meta name="twitter:card" content="summary">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Cody Nicholson",
+    "jobTitle": "Senior Software Engineer",
+    "url": "https://codynicholson.github.io/",
+    "image": "https://codynicholson.github.io/images/codyHead.jpg",
+    "address": { "@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL" },
+    "alumniOf": "DePaul University",
+    "sameAs": ["https://www.linkedin.com/in/codynicholson/", "https://github.com/CodyNicholson", "https://clairvoyantcoding.medium.com/"]
+  }
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/site.css">
+  <script>document.documentElement.classList.replace('no-js','js')</script>
 </head>
 <body>
-  <div id="main">
-    <div id="header" class="center-content clear-fix">
-      <ul id="topContacts" class="flex-box"></ul>
-    </div>
-    <div style="clear: both;"></div>
-    <div id="workExperience" class="gray">
-      <h2 onclick="">Work Experience</h2>
-    </div>
-    <div id="projects" class="white clickableImg">
-      <h2>Projects</h2>
-    </div>
-    <div id="education" class="gray">
-      <h2>Education</h2>
-    </div>
-    <div id="honors" class="white">
-      <h2>Honors and Awards</h2>
-    </div>
-    <div id="comService" class="gray clickableImg">
-      <h2>Community Service</h2>
-    </div>
-    <div id="mapDiv" class="white">
-      <h2>Where I've Lived and Worked</h2>
-    </div>
-    <div id="lets-connect" class="dark-gray">
-      <h2 class="orange lets_connect_text center-text">Let's Connect</h2>
-        <ul id="footerContacts" class="flex-box">
-      </ul>
-    </div>
-  </div>
+<a class="skip" href="#main">Skip to content</a>
 
-  <!-- The Image Modal -->
-  <div id="myModal" class="modal" onclick="document.getElementById('myModal').style.display='none'">
-    <span class="close" onclick="document.getElementById('myModal').style.display='none'">&times;</span>
-    <img src="" alt="" class="modal-content" style="width: 100%">
-    <div id="caption"></div>
+<header class="bar" id="bar">
+  <a class="brand" href="#top" aria-label="Cody Nicholson, back to top"><i aria-hidden="true"></i>cody.nicholson</a>
+  <nav id="nav" aria-label="Primary">
+    <a href="#impact">impact</a><a href="#experience">experience</a><a href="#skills">skills</a><a href="#projects">projects</a><a href="#writing">writing</a><a href="#contact">contact</a>
+  </nav>
+  <div class="right">
+    <button class="kbd" id="palBtn" type="button" aria-haspopup="dialog" aria-label="Open quick navigation">⌘K</button>
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="nav"><span></span></button>
   </div>
+</header>
 
-  <script src="js/htmlElementHelper.js"></script>
-  <script src="js/resumeBuilder.js"></script>
-  <script src="js/resumeFunctions.js"></script>
+<main id="main">
+  <section class="hero" id="top" aria-label="Introduction">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <div class="wrap hero-grid">
+      <div>
+        <p class="status">open to interesting problems · Chicago, IL</p>
+        <h1 aria-label="Cody Nicholson"><span class="scr" aria-hidden="true">Cody</span><br><span class="acc scr" aria-hidden="true">Nicholson</span></h1>
+        <p class="role">&gt; Senior Software Engineer · event-driven systems</p>
+        <p class="summary" id="sum">With 10+ years rooted in enterprise software development, I've modernized legacy order-fulfillment platforms, built streaming data pipelines, and led engineering teams. Along the way I've taught career-changing students at Northwestern, UChicago, UW–Madison, and HackerU, and written about engineering for Towards Data Science.</p>
+        <div class="actions">
+          <a class="b p" href="#impact">view impact →</a>
+          <a class="b" href="nicholson_cody_resume.pdf" download>résumé.pdf ↓</a>
+          <a class="b" href="https://github.com/CodyNicholson" target="_blank" rel="noopener">github ↗</a>
+        </div>
+      </div>
+      <div class="term" id="term">
+        <div class="tb" aria-hidden="true"><i></i><i></i><i></i><span>cody@chicago: ~</span></div>
+        <div class="out" id="out" role="log" aria-live="polite" aria-label="Terminal output"></div>
+        <div class="chips" id="chips" aria-label="Suggested commands"></div>
+        <label class="in"><span aria-hidden="true">❯</span><span class="sr-only">Terminal command</span><input id="cmd" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="type 'help'" enterkeyhint="send"></label>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap"><div class="metrics" id="metrics"></div></div>
+
+  <section id="impact" class="wrap" aria-labelledby="impact-h">
+    <div class="arch">
+      <div class="rv">
+        <span class="label">signature accomplishment</span>
+        <h2 class="t" id="impact-h">From nightly batch to real-time events.</h2>
+        <p class="sub">At Ahold Delhaize I helped turn a procedural Informix 4GL order-fulfillment backend into event-driven Spring Boot services on Kafka. Toggle the diagram to compare.</p>
+        <ul class="wins" id="wins"></ul>
+      </div>
+      <div class="diagram rv">
+        <div class="toggle" id="archToggle" role="group" aria-label="Architecture view">
+          <button type="button" data-m="before" aria-pressed="false">before</button><button type="button" data-m="after" aria-pressed="true">after</button>
+        </div>
+        <svg viewBox="0 0 560 380" id="archSvg" role="img" aria-label="Architecture diagram"></svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience" class="hx" aria-labelledby="exp-h">
+    <div class="pin">
+      <div class="wrap" style="width:100%;margin-bottom:34px"><span class="label">experience</span><h2 class="t" id="exp-h" style="margin:0">10+ years of shipping.</h2></div>
+      <div class="track" id="track"></div>
+      <div class="meter" aria-hidden="true"><i id="meter"></i></div>
+      <p class="hint" aria-hidden="true">keep scrolling →</p>
+    </div>
+  </section>
+
+  <section id="skills" class="wrap" aria-labelledby="skills-h">
+    <span class="label rv">skills</span><h2 class="t rv" id="skills-h">The stack I reach for.</h2>
+    <div class="sk">
+      <svg class="radar rv" id="radar" viewBox="-50 -10 500 420" role="img" aria-label="Radar chart of core skills"></svg>
+      <div class="mods" id="mods"></div>
+    </div>
+  </section>
+
+  <section id="projects" class="wrap" aria-labelledby="proj-h">
+    <span class="label rv">projects</span><h2 class="t rv" id="proj-h">Selected repositories.</h2>
+    <div class="repo rv"><div class="list" id="rlist" role="tablist" aria-label="Projects" aria-orientation="vertical"></div><div class="view" id="rview" role="tabpanel" aria-live="polite"></div></div>
+  </section>
+
+  <section id="writing" class="wrap" aria-labelledby="writing-h">
+    <div class="cols">
+      <div class="rv"><span class="label">writing</span><h2 class="t" id="writing-h">git log --articles</h2><div class="log" id="log"></div><a class="more" id="medium" target="_blank" rel="noopener">all articles on Medium ↗</a></div>
+      <div class="rv"><span class="label">credentials</span><h2 class="t">Verified.</h2><div id="certs"></div></div>
+    </div>
+  </section>
+
+  <section id="testimonials" class="wrap" aria-labelledby="quotes-h" hidden>
+    <span class="label rv">recommendations</span><h2 class="t rv" id="quotes-h">In their words.</h2>
+    <div class="quotes" id="quotes"></div>
+  </section>
+
+  <section id="community" class="wrap" aria-labelledby="comm-h">
+    <span class="label rv">beyond code</span><h2 class="t rv" id="comm-h">Leadership off the clock.</h2>
+    <div class="cards3" id="community-cards"></div>
+  </section>
+
+  <section class="cta wrap" id="contact" aria-labelledby="contact-h">
+    <span class="label rv">contact</span>
+    <h2 class="rv" id="contact-h">Let's ship something<br><span>resilient.</span></h2>
+    <button class="mail rv" id="mail" type="button" title="Copy email address">codynicholson96@gmail.com</button>
+    <div class="actions rv">
+      <a class="b p" href="mailto:codynicholson96@gmail.com">email me →</a>
+      <a class="b" href="https://www.linkedin.com/in/codynicholson/" target="_blank" rel="noopener">linkedin ↗</a>
+      <a class="b" href="https://github.com/CodyNicholson" target="_blank" rel="noopener">github ↗</a>
+      <a class="b" href="nicholson_cody_resume.pdf" download>résumé ↓</a>
+    </div>
+  </section>
+</main>
+
+<footer><span>© <span id="yr">2026</span> Cody Nicholson · Chicago</span><span><span class="palhint">press <button class="kbd" type="button" id="palBtn2">⌘K</button> to navigate · </span>hand-built, hosted on GitHub Pages</span></footer>
+
+<div class="pal" id="pal" role="dialog" aria-modal="true" aria-label="Quick navigation">
+  <div class="box">
+    <input id="palIn" placeholder="Jump to…" aria-label="Search sections and links" role="combobox" aria-expanded="true" aria-controls="palList" autocomplete="off">
+    <ul id="palList" role="listbox"></ul>
+    <div class="foot" aria-hidden="true"><span>↑↓ navigate</span><span>↵ select</span><span>esc close</span></div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<noscript><style>.term,.hx .meter,.hx .hint{display:none}</style><div class="wrap" style="padding:40px 22px"><p>This site is best with JavaScript enabled. You can still download my <a href="nicholson_cody_resume.pdf">résumé</a> or find me on <a href="https://www.linkedin.com/in/codynicholson/">LinkedIn</a> and <a href="https://github.com/CodyNicholson">GitHub</a>.</p></div></noscript>
+
+<script src="js/data.js"></script>
+<script src="js/site.js"></script>
 </body>
 </html>
